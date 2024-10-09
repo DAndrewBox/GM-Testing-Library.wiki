@@ -385,7 +385,7 @@ The `create` function is used to create an instance of an object at a specific p
 Example:
 
 ```gml
-suite("Mfunction() {
+suite(function() {
   section("My Section", function() {
     test("My Test", function() {
       var _obj = create(0, 0, obj_player);
