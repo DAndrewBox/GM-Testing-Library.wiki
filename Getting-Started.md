@@ -24,11 +24,14 @@
 
 ## ⚡ Quick Start
 
+> [!NOTE]
+> There's also a more user friendly and [official GameMaker Tutorial for GMTL](https://gamemaker.io/en/tutorials/gamemaker-testing-library-tutorial), I would recommend to check that one out for a better quickstart!
+
 1. Create a new script in your project.
 2. Add the following code to the script:
 
 ```gml
-suite("My first test suite", function() {
+suite(function() {
   // Your section will be inserted here!
 });
 ```
@@ -50,7 +53,7 @@ function add_two_numbers(a, b) {
 5. Add a section to the suite:
 
 ```gml
-suite("My first test suite", function() {
+suite(function() {
   section("Add two numbers", function() {
     // Your tests will be inserted here!
   });
@@ -60,7 +63,7 @@ suite("My first test suite", function() {
 6. Add some tests to the section:
 
 ```gml
-suite("My first test suite", function() {
+suite(function() {
   section("Add two numbers", function() {
     test("1 + 1 = 2", function() {
       expect(add_two_numbers(1, 1)).toBe(2);
