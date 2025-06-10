@@ -82,7 +82,8 @@ Suites are used to group sections of tests together. They can be nested to creat
 
 `describe(name, callback)` _or_ `section(name, callback)`
 
-> [!IMPORTANT] > `describe` and `section` are the same function. You can use either of them to group your tests together. They are used to create a new section of tests inside a suite. You cannot nest sections inside other sections. sections should always be inside a suite and outside test.
+> [!IMPORTANT]
+> `describe` and `section` are the same function. You can use either of them to group your tests together. They are used to create a new section of tests inside a suite. You cannot nest sections inside other sections. sections should always be inside a suite and outside test.
 
 Sections are used to group tests together. They can contain tests but not other sections nor suites. You can put a section in any suite and it is recommended to have multiple sections per suite to group your tests together.
 
