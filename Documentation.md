@@ -50,8 +50,8 @@ This is the official and up-to-date documentation for the **GameMaker's Testing 
   - [simulateMousePosition](#simulatemouseposition)
   - [simulateFrameWait](#simulateframewait)
   - [simulateEvent](#simulateevent)
-  - [simulateTimesource](#simulatetimesource)
-  - [simulateCallLater](#simulatecalllater)
+  - [simulateTimesource](#simulatetimesource-)
+  - [simulateCallLater](#simulatecalllater-)
 
 ---
 
