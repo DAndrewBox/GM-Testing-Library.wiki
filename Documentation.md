@@ -473,7 +473,7 @@ The `simulateFrameWait` function is used to simulate a frame wait event. This fu
 
 The `simulateEvent` function is used to simulate an event for an object. This function will simulate an event for the specified object. You can pass an object id, an event id, and an optional instance id to the function to simulate an event for the specified object. The event type and number should be theones described in the manual like `ev_create`, `ev_step`, etc. The instance id should be an instance id, if no instance id is specified, it will simulate the event for all instances currently active.
 
-### simulateTimesource
+### simulateTimesource ![](https://img.shields.io/badge/v1.1-00cbca?style=flat)
 
 `simulateTimesource(parent, period, unit, callback, [args], [repetitions], [expiry])`
 
@@ -481,7 +481,7 @@ The `simulateEvent` function is used to simulate an event for an object. This fu
 
 This function creates a constructor that will be used to simulate the timesource and has 2 methods to call for it to work: `.start()` that mimics the behaviour of [time_source_start()](https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Time_Sources/time_source_start.htm), and `.stop()` that mimics the behaviour of [time_source_stop()](https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Time_Sources/time_source_stop.htm).
 
-### simulateCallLater
+### simulateCallLater ![](https://img.shields.io/badge/v1.1-00cbca?style=flat)
 
 > [!NOTE]
 > Since the original GameMaker's `call_later()` function works behind the scenes with a timesource, this function is basically a wrapper for the `simulateTimesource` function too.
