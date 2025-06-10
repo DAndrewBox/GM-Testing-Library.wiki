@@ -17,7 +17,7 @@
 
 ## 🔧 Versioning & Compatibility
 
-The minimum version of GameMaker required to use this library is **GameMaker Studio 2023.4**. This is because it uses the _string templates_ and _string functions_ introduced in that version and previous like `string_split()`. The library is fully compatible with the latest version of GameMaker Studio 2024.x.
+The minimum version of GameMaker required to use this library is **GameMaker 2023.4**. This is because it uses the _string templates_ and _string functions_ introduced in that version like the `string_split()` function. The library should be fully compatible with the latest version of GameMaker 2024.x.
 
 ✅: Fully compatible. (\*: Recommended for this version.)
 
@@ -25,16 +25,15 @@ The minimum version of GameMaker required to use this library is **GameMaker Stu
 
 ❌: Not compatible.
 
-| GameMaker Version | GMTL v1.0.x |
-| ----------------: | :---------: |
-|      Studio 1.4.x |     ❌      |
-|    Studio 2 - 2.2 |     ❌      |
-|      Studio 2.3.x |     ❌      |
-| 2022.x & 2022 LTS |     ❌      |
-|   2023.1 - 2023.3 |     ⚠️      |
-|  2023.4 - 2023.11 |     ✅      |
-|          2023 LTS |     ✅      |
-|            2024.x |    ✅\*     |
+| GameMaker Version | GMTL v1.0.x | GMTL v1.1.x |
+| ----------------: | :---------: | :---------: |
+|      Studio 1.4.x |     ❌      |     ❌      |
+|    Studio 2 - 2.2 |     ❌      |     ❌      |
+|      Studio 2.3.x |     ❌      |     ❌      |
+| 2022.x & 2022 LTS |     ❌      |     ❌      |
+|   2023.1 - 2023.3 |     ⚠️      |     ❌      |
+|  2023.4 - 2023.11 |     ✅      |     ✅      |
+|          2023 LTS |     ✅      |     ✅      |
+|            2024.x |    ✅\*     |    ✅\*     |
 
-> [!NOTE]
-> **Author's comment:** Depending if anyone is interested in using this library with older versions of GameMaker, I could make a version compatible up to **GameMaker Studio 2.3.7** as I did with the compatibility update in the [**GML-Extended**](https://github.com/DAndrewBox/GML-Extended/) library.
+> [!NOTE] > **Author's comment:** Depending if anyone is interested in using this library with older versions of GameMaker, I could make a version compatible up to **GameMaker Studio 2.3.7** as I did with the compatibility update in the [**GML-Extended**](https://github.com/DAndrewBox/GML-Extended/) library.
