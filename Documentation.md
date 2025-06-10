@@ -114,14 +114,14 @@ Example:
 suite(function() {
   section("My Section", function() {
     each("Should {0} + {1} be {2}.", function(_arg1, _arg2, _arg3) {
-			expect(_arg1 + _arg2).toBe(_arg3);
-		},
-		[
-			[1, 1, 2],
-			[5, 5, 10],
-			[3, 6, 9],
-			[-5, 5, 0]
-		]);
+	expect(_arg1 + _arg2).toBe(_arg3);
+    },
+    [
+	[1, 1, 2],
+	[5, 5, 10],
+	[3, 6, 9],
+	[-5, 5, 0]
+    ]);
   });
 });
 ```
