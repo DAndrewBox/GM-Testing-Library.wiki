@@ -499,6 +499,8 @@ The `simulateTimesource` function is used to simulate a [timesource](https://man
 
 This function creates a constructor that will be used to simulate the timesource and has 2 methods to call for it to work: `.start()` that mimics the behaviour of [time_source_start()](https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Time_Sources/time_source_start.htm), and `.stop()` that mimics the behaviour of [time_source_stop()](https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Time_Sources/time_source_stop.htm).
 
+**If you want to strictly call the GameMaker's built-in functions you can use `original_time_source_create()`, `original_time_source_start()`, etc**
+
 ### simulateCallLater ![](https://img.shields.io/badge/v1.1-00cbca?style=flat)
 
 > [!NOTE]
@@ -507,4 +509,7 @@ This function creates a constructor that will be used to simulate the timesource
 `simulateCallLater(callback, [args], [repetitions], [loop])`
 
 The `simulateCallLater` function is used to simulate a [call_later()](https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Time_Sources/call_later.htm) event. This function will simulate a call later event for the specified callback. You can pass a callback, an optional array of arguments, an optional number of repetitions, and an optional loop flag to the function to simulate a call later event. The callback will be called after the specified number of frames.
+
+**If you want to strictly call the GameMaker's built-in function you can use `original_call_later()` directly in your code.**
+
 
