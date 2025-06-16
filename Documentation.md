@@ -6,7 +6,7 @@ This is the official and up-to-date documentation for the **GameMaker's Testing 
 
 ## 📖 Table of Contents
 
-- [Definitions](#definitions)
+- [Definitions](#definitions-)
 - [Setup](#setup)
   - [suite](#suite)
   - [describe / section](#describe)
