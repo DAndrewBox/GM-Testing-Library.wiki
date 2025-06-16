@@ -6,6 +6,7 @@ This is the official and up-to-date documentation for the **GameMaker's Testing 
 
 ## 📖 Table of Contents
 
+- [Definitions](#definitions)
 - [Setup](#setup)
   - [suite](#suite)
   - [describe / section](#describe)
@@ -52,6 +53,22 @@ This is the official and up-to-date documentation for the **GameMaker's Testing 
   - [simulateEvent](#simulateevent)
   - [simulateTimesource](#simulatetimesource-)
   - [simulateCallLater](#simulatecalllater-)
+
+---
+
+## Definitions ![](https://img.shields.io/badge/v1.1-00cbca?style=flat)
+
+> [!NOTE]
+> Definitions were added in v1.1.0 to allow users to configure the library's behavior without modifying the library's code directly. Previous versions of the library do not have this feature so this section would not apply to them.
+
+Here you will find some of the definitions that are user editable for the GameMaker's Testing Library. These are used to configure some of the library and its behavior.
+
+You can find and change these definitions in the `Libraries/GMTL/Setup/GMTL_definitions` script file inside the library. Here's the table of definitions you can edit in that file:
+
+| Name                          | Description                                      | Default Value |
+| ----------------------------- | ------------------------------------------------ | ------------- |
+| gmtl_run_at_start             | Run GMTL tests at game start.                    | true          |
+| gmtl_wait_frames_before_start | Frames to wait before start running GMTL suites. | 10            |
 
 ---
 
