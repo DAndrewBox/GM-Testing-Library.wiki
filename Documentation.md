@@ -1,12 +1,12 @@
 # 📚 Documentation
 
-This is the official and up-to-date documentation for the **GameMaker's Testing Library**. Here you will find all the information you need to start using the library in your projects.
+This is the offline version of the official and up-to-date documentation for the **GameMaker's Testing Library**. Here you will find all the information you need to start using the library in your projects.
 
 ---
 
 ## 📖 Table of Contents
 
-- [Definitions](#definitions-)
+- [Definitions](#definitions)
 - [Setup](#setup)
   - [suite](#suite)
   - [describe / section](#describe)
@@ -28,6 +28,7 @@ This is the official and up-to-date documentation for the **GameMaker's Testing 
   - [toHaveProperty](#tohaveproperty)
   - [toHaveReturned](#tohavereturned)
   - [toHaveReturnedWith](#tohavereturnedwith)
+  - [toThrow](#tothrow)
 - [Truthiness](#truthiness)
   - [toBeTruthy](#tobetruthy)
   - [toBeFalsy](#tobefalsy)
@@ -37,6 +38,11 @@ This is the official and up-to-date documentation for the **GameMaker's Testing 
   - [toBeGreaterThanOrEqual](#tobegreaterthanorequal)
   - [toBeLessThanOrEqual](#tobelessthanorequal)
 - [never](#never)
+- [Spies](#spies)
+  - [spy](#spy)
+  - [toHaveBeenCalled](#tohavebeencalled)
+  - [toHaveBeenCalledTimes](#tohavebeencalledtimes)
+  - [toHaveBeenCalledWith](#tohavebeencalledwith)
 - [Simulations](#simulations)
   - [create](#create)
   - [simulateKeyPress](#simulatekeypress)
@@ -51,8 +57,10 @@ This is the official and up-to-date documentation for the **GameMaker's Testing 
   - [simulateMousePosition](#simulatemouseposition)
   - [simulateFrameWait](#simulateframewait)
   - [simulateEvent](#simulateevent)
-  - [simulateTimesource](#simulatetimesource-)
-  - [simulateCallLater](#simulatecalllater-)
+  - [simulateTimesource](#simulatetimesource)
+  - [simulateCallLater](#simulatecalllater)
+  - [simulateAsyncEvent](#simulateasyncevent)
+- [Coverage](#coverage)
 
 ---
 
@@ -69,6 +77,7 @@ You can find and change these definitions in the `Libraries/GMTL/Setup/GMTL_defi
 | ----------------------------- | ------------------------------------------------ | ------------- |
 | gmtl_run_at_start             | Run GMTL tests at game start.                    | true          |
 | gmtl_wait_frames_before_start | Frames to wait before start running GMTL suites. | 10            |
+| gmtl_show_coverage            | Print a function coverage report after tests.    | false         |
 
 ---
 
@@ -99,8 +108,7 @@ Suites are used to group sections of tests together. They can be nested to creat
 
 `describe(name, callback)` _or_ `section(name, callback)`
 
-> [!IMPORTANT]
-> `describe` and `section` are the same function. You can use either of them to group your tests together. They are used to create a new section of tests inside a suite. You cannot nest sections inside other sections. sections should always be inside a suite and outside test.
+> [!IMPORTANT] > `describe` and `section` are the same function. You can use either of them to group your tests together. They are used to create a new section of tests inside a suite. You cannot nest sections inside other sections. sections should always be inside a suite and outside test.
 
 Sections are used to group tests together. They can contain tests but not other sections nor suites. You can put a section in any suite and it is recommended to have multiple sections per suite to group your tests together.
 
@@ -108,8 +116,7 @@ Sections are used to group tests together. They can contain tests but not other 
 
 `test(name, callback)` _or_ `it(name, callback)`
 
-> [!IMPORTANT]
-> `test` and `it` are the same function. You can use either of them to create a new test. They are used to create a new test inside a section. You cannot nest tests inside other tests. Tests should always be inside a section.
+> [!IMPORTANT] > `test` and `it` are the same function. You can use either of them to create a new test. They are used to create a new test inside a section. You cannot nest tests inside other tests. Tests should always be inside a section.
 
 Tests are used to test a specific piece of code. They should be small and focused on a single aspect of your code. You can put a test in any section and it is recommended to have multiple tests per section to test different parts of your code.
 
@@ -131,14 +138,14 @@ Example:
 suite(function() {
   section("My Section", function() {
     each("Should {0} + {1} be {2}.", function(_arg1, _arg2, _arg3) {
-	expect(_arg1 + _arg2).toBe(_arg3);
-    },
-    [
-	[1, 1, 2],
-	[5, 5, 10],
-	[3, 6, 9],
-	[-5, 5, 0]
-    ]);
+			expect(_arg1 + _arg2).toBe(_arg3);
+		},
+		[
+			[1, 1, 2],
+			[5, 5, 10],
+			[3, 6, 9],
+			[-5, 5, 0]
+		]);
   });
 });
 ```
@@ -252,23 +259,41 @@ So, the `beforeAll` function will run before all tests in the suite, the `before
 
 The `beforeEach` function is used to run a piece of code before each test in a section. This is useful when you want to set up some data before each test. You can put a `beforeEach` function in any section and it will run before each test in that section.
 
+When `describe` blocks are nested, **all ancestor `beforeEach` hooks run in order from outermost to innermost** before each test. This matches Jest/Vitest behaviour and allows shared setup to be split across describe levels.
+
+```gml
+describe("outer", function() {
+  beforeEach(function() { array_push(log, "outer"); });
+
+  describe("inner", function() {
+    beforeEach(function() { array_push(log, "inner"); });
+
+    it("test", function() {
+      // log is ["outer", "inner"] here
+    });
+  });
+});
+```
+
 ### afterEach
 
 `afterEach(callback)`
 
 The `afterEach` function is used to run a piece of code after each test in a section. This is useful when you want to clean up some data after each test. You can put an `afterEach` function in any section and it will run after each test in that section.
 
+When `describe` blocks are nested, **all ancestor `afterEach` hooks run in order from innermost to outermost** after each test.
+
 ### beforeAll
 
-`beforeAll(callback)`
+`beforeAll(callback)` ![](https://img.shields.io/badge/improved_v1.2-00cbca?style=flat)
 
-The `beforeAll` function is used to run a piece of code before all tests in a suite. This is useful when you want to set up some data before all tests. You can put a `beforeAll` function in any suite and it will run before all sections in that suite. You can also put a `beforeAll` function in a section and it will run before all tests in that section.
+The `beforeAll` function is used to run a piece of code once before all tests in a `describe` block. It is scoped to the `describe` it is declared in, each describe level has its own independent `beforeAll` that fires before the first test in that scope and does not affect parent or sibling scopes.
 
 ### afterAll
 
-`afterAll(callback)`
+`afterAll(callback)` ![](https://img.shields.io/badge/improved_v1.2-00cbca?style=flat)
 
-The `afterAll` function is used to run a piece of code after all tests in a suite. This is useful when you want to clean up some data after all tests. You can put an `afterAll` function in any suite and it will run after all sections in that suite. You can also put an `afterAll` function in a section and it will run after all tests in that section.
+The `afterAll` function is used to run a piece of code once after all tests in a `describe` block complete. Like `beforeAll`, it is scoped to the `describe` it is declared in.
 
 ---
 
@@ -317,6 +342,38 @@ The `toHaveReturned` matcher is used to check if the actual value has returned a
 `toHaveReturnedWith(expected)`
 
 The `toHaveReturnedWith` matcher is used to check if the actual value has returned the expected value. This matcher will check if the actual value is a function and has returned the expected value. It will throw an error if the actual value is not a function, or if it has not returned the expected value.
+
+### toThrow ![](https://img.shields.io/badge/v1.2-00cbca?style=flat)
+
+`toThrow([message])`
+
+The `toThrow` matcher is used to assert that a function throws when called. Pass the function directly to `expect()`, it will be called internally. An optional `message` string can be provided; if given, the test passes only if the thrown value's message contains that substring.
+
+Supports `never()` to assert a function does **not** throw.
+
+Example:
+
+```gml
+suite(function() {
+  section("My Section", function() {
+    test("My Test", function() {
+      var _parse = function(_input) {
+        if (_input == "") throw { message: "input is empty" };
+        return _input;
+      };
+
+      // Assert it throws any error
+      expect(_parse, [""]).toThrow();
+
+      // Assert it throws with a specific message substring
+      expect(_parse, [""]).toThrow("input is empty");
+
+      // Assert it does NOT throw
+      expect(_parse, ["hello"]).never().toThrow();
+    });
+  });
+});
+```
 
 ---
 
@@ -388,6 +445,69 @@ suite(function() {
     });
   });
 });
+```
+
+---
+
+## Spies ![](https://img.shields.io/badge/v1.2-00cbca?style=flat)
+
+Spies wrap a function to record how many times it was called and with what arguments. Create a spy with `spy(fn)`, call it via `spy.call([args])`, then assert with the matchers below.
+
+### spy
+
+`spy(fn)`
+
+Wraps `fn` and returns a spy struct with the following members:
+
+| Member | Type | Description |
+|---|---|---|
+| `calls` | Real | Number of times the spy was called |
+| `call_args` | Array | Array of argument arrays, one entry per call |
+| `call([args])` | Method | Calls the wrapped function, records the call, returns the result |
+| `reset()` | Method | Resets `calls` to 0 and clears `call_args` |
+
+Example:
+
+```gml
+var _add = function(_a, _b) { return _a + _b; };
+var _s = spy(_add);
+
+_s.call([1, 2]);
+_s.call([3, 4]);
+
+expect(_s).toHaveBeenCalledTimes(2);
+expect(_s).toHaveBeenCalledWith([1, 2]);
+```
+
+### toHaveBeenCalled
+
+`toHaveBeenCalled()`
+
+Passes if the spy was called at least once. Use `never()` to assert it was never called.
+
+```gml
+expect(_s).toHaveBeenCalled();
+expect(_s).never().toHaveBeenCalled();
+```
+
+### toHaveBeenCalledTimes
+
+`toHaveBeenCalledTimes(n)`
+
+Passes if the spy was called exactly `n` times.
+
+```gml
+expect(_s).toHaveBeenCalledTimes(3);
+```
+
+### toHaveBeenCalledWith
+
+`toHaveBeenCalledWith(args)`
+
+Passes if any recorded call matches the given `args` array exactly. `args` must be an array even for a single argument.
+
+```gml
+expect(_s).toHaveBeenCalledWith([1, 2]);
 ```
 
 ---
@@ -481,7 +601,7 @@ The `simulateMousePosition` function is used to simulate a mouse position event.
 `simulateFrameWait([frames])`
 
 > [!IMPORTANT]
-> This function simulates frames passing by executing the step events of the objects, the frames are not actually rendered by GameMaker.
+> This function simulates frames passing by executing timesources/call_later, the step events of the objects, the frames are not actually rendered by GameMaker.
 
 The `simulateFrameWait` function is used to simulate a frame wait event. This function will wait for the specified number of virtual frames before continuing. You can pass an optional number of frames to the function to wait for a specific number of frames. If no frames are specified, it will wait for one frame.
 
@@ -512,4 +632,154 @@ The `simulateCallLater` function is used to simulate a [call_later()](https://ma
 
 **If you want to strictly call the GameMaker's built-in function you can use `original_call_later()` directly in your code.**
 
+### simulateAsyncEvent ![](https://img.shields.io/badge/v1.2-00cbca?style=flat)
 
+`simulateAsyncEvent(event_number, [async_data], [instance_id])`
+
+The `simulateAsyncEvent` function fires a GameMaker [Async event](https://manual.gamemaker.io/monthly/en/#t=The_Asset_Editors%2FObject_Properties%2FAsync_Events.htm) on one or all instances synchronously during a test, with a fake `async_load` map populated from the struct you provide. This lets you test any code that reads `async_load` inside an async event handler - HTTP responses, save/load completions, dialogs, etc. - without making real network calls or file I/O.
+
+Because `async_load` is a read-only engine built-in that cannot be overridden by a macro, GMTL provides `async_load_map` - a drop-in replacement that transparently returns the simulated map during tests and the real `async_load` otherwise. **Replace `async_load` with `async_load_map` in your async event handlers** and they will work identically in both real builds and under `simulateAsyncEvent` with no guards or extra logic needed.
+
+```gml
+// In your object's Async - HTTP event - works in real builds AND under simulateAsyncEvent:
+var _map = async_load_map;
+http_status = _map[? "status"];
+http_result = _map[? "result"];
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| `event_number` | Real | Async event constant (see table below). |
+| `async_data` | Struct | Key-value pairs to populate `async_load`. Defaults to `{}`. |
+| `instance_id` | Id.Instance | Instance to fire the event on. Defaults to `all`. |
+
+Available async event constants (defined by GMTL for use anywhere in test scripts):
+
+| Constant | Value | Event |
+|---|---|---|
+| `async_web` / `async_http` | 62 | HTTP requests |
+| `async_save_load` | 72 | File save/load |
+| `async_dialog` | 63 | Dialog boxes |
+| `async_networking` | 68 | Networking |
+| `async_steam` | 69 | Steam |
+| `async_social` | 70 | Social |
+| `async_push_notification` | 71 | Push notifications |
+| `async_audio_recording` | 61 | Audio recording |
+| `async_audio_playback` | 62 | Audio playback |
+| `async_image_loaded` | 60 | Image loaded |
+| `async_system` | 75 | System |
+
+Example - object's async HTTP event handler:
+
+```gml
+// In o_my_http_handler - Async - HTTP event:
+var _map = async_load_map;
+if (_map[? "id"] == pending_request_id) {
+    last_status = _map[? "status"];
+    last_result = _map[? "result"];
+}
+```
+
+Example - testing the handler:
+
+```gml
+suite(function() {
+  section("HTTP async handler", function() {
+    it("should store status and result on success", function() {
+      var _inst = create(0, 0, o_my_http_handler);
+
+      simulateAsyncEvent(async_web, {
+        id:     _inst.pending_request_id,
+        status: 0,
+        result: "{\"token\":\"abc123\"}",
+      }, _inst);
+
+      expect(_inst.last_status).toBe(0);
+      expect(_inst.last_result).toBe("{\"token\":\"abc123\"}");
+      instance_destroy(_inst);
+    });
+  });
+});
+```
+
+Example - save/load handler and test:
+
+```gml
+// In o_my_save_manager - Async - Save/Load event:
+var _map = async_load_map;
+last_saved_file = _map[? "filename"];
+```
+
+```gml
+suite(function() {
+  section("Save/Load async handler", function() {
+    it("should record filename on save complete", function() {
+      var _inst = create(0, 0, o_my_save_manager);
+
+      simulateAsyncEvent(async_save_load, {
+        status:   1,
+        filename: "slot1.sav",
+      }, _inst);
+
+      expect(_inst.last_saved_file).toBe("slot1.sav");
+      instance_destroy(_inst);
+    });
+  });
+});
+```
+
+> [!NOTE]
+> `simulateAsyncEvent` only fires the event handler synchronously. It does not perform real HTTP requests or file I/O. The `async_load` values you pass are exactly what your handler will see.
+
+---
+
+## Coverage ![](https://img.shields.io/badge/v1.2-00cbca?style=flat)
+
+GMTL includes a function-level coverage report that tracks which named functions in your project were exercised during the test run.
+
+### Enabling coverage
+
+Set `gmtl_show_coverage` to `true` in `GMTL_definitions.gml`:
+
+```gml
+#macro gmtl_show_coverage true
+```
+
+After all suites finish, a coverage report is printed to the debug console alongside the normal test output.
+
+### How coverage is tracked
+
+A function is marked **covered** when it is passed directly to `expect()` as the subject:
+
+```gml
+expect(my_function, [arg1, arg2]).toHaveReturnedWith(expected);
+```
+
+Functions called as plain expressions (e.g. `expect(my_function(arg))`) are **not** tracked - by the time `expect` receives the value, the function identity is lost. Always pass the function reference + args array to `expect` when you want coverage tracking.
+
+### Which files are scanned
+
+GMTL scans all scripts under the `scripts/` folder. Files whose folder name starts with `GMTL_` are excluded by default (internal library scripts), **except** those on the whitelist inside `__gmtl_internal_fn_find_coverage_files`. Currently whitelisted: `GMTL_demo_coverage_functions`.
+
+To include your own scripts, they must either not start with `GMTL_` (user scripts are always included) or be added to the whitelist.
+
+### Report format
+
+```
+======================= Coverage Report ========================
+my_utils.gml (3/4 - 75%)
+    ✔ utils_add
+    ✔ utils_subtract
+    ✔ utils_clamp
+    ✘ utils_uncalled
+========================
+Total: 3/4 functions covered (75%)
+```
+
+### Constraints
+
+> [!IMPORTANT]
+> Coverage is **function-level only**. Line-level coverage is not possible in GML without engine instrumentation hooks.
+
+> [!NOTE]
+> Anonymous functions (lambdas) are never tracked - only named functions defined with `function name()` at script scope are indexed.
